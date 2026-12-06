@@ -1,0 +1,2 @@
+import {Navigate,Outlet,useLocation} from "react-router-dom";import {useAuth} from "../auth/AuthContext";
+export default function ProtectedRoute(){const {token}=useAuth(),loc=useLocation();return token?<Outlet/>:<Navigate to="/login" replace state={{from:loc.pathname}}/>;}
